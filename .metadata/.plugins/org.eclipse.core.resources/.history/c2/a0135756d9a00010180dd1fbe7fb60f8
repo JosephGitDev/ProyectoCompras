@@ -1,0 +1,57 @@
+package com.empresa.calzado.entidades;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CompraIns implements Serializable {
+    private int nroCompra;
+    private LocalDate fecha;
+    private int idProveedor;
+    private transient double total; // no serializable
+    private List<DetalleIns> detalles; // lista de detalles
+
+    public CompraIns(int nroCompra, int idProveedor) {
+        this.nroCompra = nroCompra;
+        this.fecha = LocalDate.now(); // fecha por defecto = sistema
+        this.idProveedor = idProveedor;
+        this.detalles = new ArrayList<>();
+    }
+
+    // Métodos para manejar los detalles
+    public void agregarDetalle(DetalleIns detalle) {
+        if (detalle != null) {
+            detalles.add(detalle);
+            calcularTotal();
+        }
+    }
+
+    private void calcularTotal() {
+        this.total = detalles.stream()
+                .mapToDouble(d -> d.getCantidad() * d.getInsumo().getPrecio())
+                .sum();
+    }
+
+    // Getters
+    public int getNroCompra() {
+        return nroCompra;
+    }
+
+    public LocalDate getFecha() {
+        return fecha;
+    }
+
+    public int getIdProveedor() {
+        return idProveedor;
+    }
+
+    public double getTotal() {
+        return total;
+    }
+
+    public List<DetalleIns> getDetalles() {
+        return detalles;
+    }
+}
+

@@ -1,0 +1,5 @@
+package com.empresa.calzado.entidades;
+
+public class Proveedor {
+
+}

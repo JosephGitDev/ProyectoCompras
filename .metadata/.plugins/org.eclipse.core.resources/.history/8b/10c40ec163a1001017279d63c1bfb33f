@@ -1,0 +1,26 @@
+package com.empresa.calzado.entidades;
+
+public class DetalleIns {
+    private int nroCompra;
+    private Insumo insumo;
+    private int cantidad;
+
+    public DetalleIns(int nroCompra, Insumo insumo, int cantidad) {
+        this.nroCompra = nroCompra;
+        this.insumo = insumo;
+        this.cantidad = cantidad;
+    }
+
+    public int getNroCompra() {
+        return nroCompra;
+    }
+
+    public Insumo getInsumo() {
+        return insumo;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+}
+

@@ -1,0 +1,8 @@
+package com.empresa.calzado.entidades;
+
+public enum Frecuencia {
+    DIARIO,
+    INTERDIARIO,
+    SEMANAL,
+    POR_STOCK
+}

@@ -1,0 +1,89 @@
+package com.empresa.calzado.main;
+
+import com.empresa.calzado.entidades.CompraIns;
+import com.empresa.calzado.entidades.DetalleIns;
+import com.empresa.calzado.entidades.Insumo;
+import com.empresa.calzado.entidades.Proveedor;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
+import java.time.LocalDate;
+import java.util.Scanner;
+
+public class RegistroConcha {
+
+    public static void main(String[] args) {
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("calzadoPU");
+        EntityManager em = emf.createEntityManager();
+
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            System.out.println("=== Registro de Compra ===");
+
+            // Seleccionar proveedor
+            System.out.print("Ingrese ID del proveedor: ");
+            int idProveedor = sc.nextInt();
+            Proveedor proveedor = em.find(Proveedor.class, idProveedor);
+
+            if (proveedor == null) {
+                System.out.println("⚠ Proveedor no encontrado.");
+                return;
+            }
+
+            // Crear nueva compra
+            CompraIns compra = new CompraIns();
+            compra.setProveedor(proveedor);
+            compra.setFecha(LocalDate.now());
+            compra.setTotal(0.0);
+
+            em.getTransaction().begin();
+            em.persist(compra);
+
+            boolean agregarMas = true;
+            double totalCompra = 0.0;
+
+            while (agregarMas) {
+                System.out.print("Ingrese ID del insumo: ");
+                int idInsumo = sc.nextInt();
+                Insumo insumo = em.find(Insumo.class, idInsumo);
+
+                if (insumo == null) {
+                    System.out.println("⚠ Insumo no encontrado.");
+                } else {
+                    System.out.print("Ingrese cantidad: ");
+                    int cantidad = sc.nextInt();
+
+                    DetalleIns detalle = new DetalleIns();
+                    detalle.setCompra(compra);
+                    detalle.setInsumo(insumo);
+                    detalle.setCantidad(cantidad);
+
+                    em.persist(detalle);
+
+                    totalCompra += insumo.getPrecio() * cantidad;
+                }
+
+                System.out.print("¿Agregar otro insumo? (s/n): ");
+                String opcion = sc.next();
+                agregarMas = opcion.equalsIgnoreCase("s");
+            }
+
+            compra.setTotal(totalCompra);
+            em.merge(compra);
+
+            em.getTransaction().commit();
+
+            System.out.println("✅ Compra registrada con éxito. Total: " + totalCompra);
+
+        } catch (Exception e) {
+            em.getTransaction().rollback();
+            System.out.println("❌ Error al registrar la compra: " + e.getMessage());
+        } finally {
+            em.close();
+            emf.close();
+        }
+    }
+}

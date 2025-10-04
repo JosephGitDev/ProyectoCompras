@@ -1,0 +1,64 @@
+package com.empresa.calzado.entidades;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "detalle_ins")
+public class DetalleIns {
+
+    @EmbeddedId
+    private DetalleInsId id;
+
+    @ManyToOne
+    @MapsId("nroCompra")
+    @JoinColumn(name = "nro_compra")
+    private CompraIns compra;
+
+    @ManyToOne
+    @MapsId("idInsumo")
+    @JoinColumn(name = "id_insumo")
+    private Insumo insumo;
+
+    private int cantidad;
+
+    public DetalleIns() {}
+
+    public DetalleIns(CompraIns compra, Insumo insumo, int cantidad) {
+        this.compra = compra;
+        this.insumo = insumo;
+        this.cantidad = cantidad;
+        this.id = new DetalleInsId(compra.getNroCompra(), insumo.getIdInsumo());
+    }
+
+    
+    public DetalleInsId getId() {
+        return id;
+    }
+
+    public CompraIns getCompra() {
+        return compra;
+    }
+
+    public void setCompra(CompraIns compra) {
+        this.compra = compra;
+    }
+
+    public Insumo getInsumo() {
+        return insumo;
+    }
+
+    public void setInsumo(Insumo insumo) {
+        this.insumo = insumo;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+}
+
+
+

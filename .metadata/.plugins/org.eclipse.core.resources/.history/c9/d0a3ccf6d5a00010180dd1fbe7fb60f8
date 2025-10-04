@@ -1,0 +1,21 @@
+package com.empresa.calzado.main;
+
+import com.empresa.calzado.entidades.CompraIns;
+import java.time.LocalDate;
+
+public class Main {
+    public static void main(String[] args) {
+        // Crear objeto de CompraIns
+        CompraIns compra = new CompraIns(1, LocalDate.now(), 100, 500.0);
+
+        // Usar setTotal
+        compra.setTotal(650.0);
+
+        // Mostrar resultados
+        System.out.println("=== Registro de Compra ===");
+        System.out.println("Compra Nº: " + compra.getNroCompra());
+        System.out.println("Fecha: " + compra.getFecha());
+        System.out.println("Proveedor ID: " + compra.getIdProveedor());
+        System.out.println("Total: " + compra.getTotal());
+    }
+}

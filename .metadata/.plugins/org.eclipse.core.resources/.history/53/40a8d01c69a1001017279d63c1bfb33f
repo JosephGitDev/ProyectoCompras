@@ -1,0 +1,74 @@
+package com.empresa.calzado.main;
+
+import com.empresa.calzado.entidades.*;
+import jakarta.persistence.*;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
+
+import java.util.List;
+
+public class RegistroCompraJPA {
+
+    public static void main(String[] args) {
+
+        
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("ComprasPU");
+        EntityManager em = emf.createEntityManager();
+
+        try {
+            em.getTransaction().begin();
+
+           
+            Proveedor proveedor = new Proveedor(100, "Proveedor A", "Av. Principal 123");
+            em.persist(proveedor);
+
+            
+            Insumo ins1 = new Insumo(1, "Cuero", 50.0, 100, Frecuencia.SEMANAL);
+            Insumo ins2 = new Insumo(2, "Suela", 30.0, 200, Frecuencia.DIARIO);
+            Insumo ins3 = new Insumo(3, "Pegamento", 20.0, 50, Frecuencia.POR_STOCK);
+
+            em.persist(ins1);
+            em.persist(ins2);
+            em.persist(ins3);
+
+           
+            CompraIns compra = new CompraIns(proveedor.getIdProveedor());
+
+            
+            DetalleIns det1 = new DetalleIns(compra, ins1, 5);
+            DetalleIns det2 = new DetalleIns(compra, ins2, 10);
+            DetalleIns det3 = new DetalleIns(compra, ins3, 3);
+
+            
+            compra.agregarDetalle(det1);
+            compra.agregarDetalle(det2);
+            compra.agregarDetalle(det3);
+
+            
+            em.persist(compra);
+
+            em.getTransaction().commit();
+
+            
+            System.out.println("=== Registro de Compra ===");
+            System.out.println("Compra Nº: " + compra.getNroCompra());
+            System.out.println("Proveedor: " + proveedor.getRazonSocial());
+            System.out.println("Detalles:");
+            for (DetalleIns d : compra.getDetalles()) {
+                System.out.println("- " + d.getInsumo().getDescripcion() +
+                        " x " + d.getCantidad() +
+                        " = " + (d.getCantidad() * d.getInsumo().getPrecio()));
+            }
+            System.out.println("TOTAL: " + compra.getTotal());
+
+        } catch (Exception e) {
+            em.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            em.close();
+            emf.close();
+        }
+    }
+}

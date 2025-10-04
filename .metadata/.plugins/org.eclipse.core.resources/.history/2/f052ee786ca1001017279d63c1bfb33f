@@ -1,0 +1,73 @@
+package com.empresa.calzado.entidades;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "insumos")
+public class Insumo {
+
+    @Id
+    private int idInsumo;
+
+    @Column(nullable = false)
+    private String descripcion;
+
+    private double precio;
+    private int stockActual;
+
+    @Enumerated(EnumType.STRING)
+    private Frecuencia frecuenciaCompra;
+
+    public Insumo() {}
+
+    public Insumo(int idInsumo, String descripcion, double precio, int stockActual, Frecuencia frecuenciaCompra) {
+        this.idInsumo = idInsumo;
+        this.descripcion = descripcion;
+        this.precio = precio;
+        this.stockActual = stockActual;
+        this.frecuenciaCompra = frecuenciaCompra;
+    }
+
+  
+    public int getIdInsumo() {
+        return idInsumo;
+    }
+
+    public void setIdInsumo(int idInsumo) {
+        this.idInsumo = idInsumo;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(double precio) {
+        this.precio = precio;
+    }
+
+    public int getStockActual() {
+        return stockActual;
+    }
+
+    public void setStockActual(int stockActual) {
+        this.stockActual = stockActual;
+    }
+
+    public Frecuencia getFrecuenciaCompra() {
+        return frecuenciaCompra;
+    }
+
+    public void setFrecuenciaCompra(Frecuencia frecuenciaCompra) {
+        this.frecuenciaCompra = frecuenciaCompra;
+    }
+}
+
+

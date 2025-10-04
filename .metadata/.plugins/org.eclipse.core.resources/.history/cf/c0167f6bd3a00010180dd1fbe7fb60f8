@@ -1,0 +1,62 @@
+package com.empresa.calzado.main;
+
+import com.empresa.calzado.entidades.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class RegistroConcha {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            System.out.println("=== REGISTRO DE COMPRA ===");
+
+            // Ingreso proveedor
+            System.out.print("Ingrese ID Proveedor: ");
+            int idProveedor = sc.nextInt();
+            sc.nextLine(); // limpiar buffer
+
+            // Crear objeto CompraIns
+            CompraIns compra = new CompraIns(1, LocalDate.now(), idProveedor, 0);
+            List<DetalleIns> detalles = new ArrayList<>();
+
+            // Ingreso de insumos
+            String continuar;
+            double total = 0;
+
+            do {
+                System.out.print("Ingrese ID Insumo: ");
+                int idInsumo = sc.nextInt();
+                System.out.print("Ingrese cantidad: ");
+                int cantidad = sc.nextInt();
+                System.out.print("Ingrese precio unitario: ");
+                double precio = sc.nextDouble();
+                sc.nextLine();
+
+                DetalleIns detalle = new DetalleIns(compra.getNroCompra(), idInsumo, cantidad);
+                detalles.add(detalle);
+
+                total += cantidad * precio;
+
+                System.out.print("¿Desea agregar otro insumo? (s/n): ");
+                continuar = sc.nextLine();
+            } while (continuar.equalsIgnoreCase("s"));
+
+            compra.setTotal(total);
+
+            // Simulación de registro exitoso
+            System.out.println("\n✅ Compra registrada con éxito:");
+            System.out.println("Número de Compra: " + compra.getNroCompra());
+            System.out.println("Fecha: " + compra.getFecha());
+            System.out.println("Proveedor: " + compra.getIdProveedor());
+            System.out.println("Total: " + compra.getTotal());
+
+        } catch (Exception e) {
+            System.out.println("❌ Error al registrar la compra: " + e.getMessage());
+        }
+
+        sc.close();
+    }
+}

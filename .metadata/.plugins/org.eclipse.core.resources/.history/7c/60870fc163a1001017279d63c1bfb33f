@@ -1,0 +1,38 @@
+package com.empresa.calzado.entidades;
+
+public class Insumo {
+    private int idInsumo;
+    private String descripcion;
+    private double precio;
+    private int stockActual;
+    private Frecuencia frecuencia;
+
+    public Insumo(int idInsumo, String descripcion, double precio, int stockActual, Frecuencia frecuencia) {
+        this.idInsumo = idInsumo;
+        this.descripcion = descripcion;
+        this.precio = precio;
+        this.stockActual = stockActual;
+        this.frecuencia = frecuencia;
+    }
+
+    public int getIdInsumo() {
+        return idInsumo;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public double getPrecio() {
+        return precio;
+    }
+
+    public int getStockActual() {
+        return stockActual;
+    }
+
+    public Frecuencia getFrecuencia() {
+        return frecuencia;
+    }
+}
+

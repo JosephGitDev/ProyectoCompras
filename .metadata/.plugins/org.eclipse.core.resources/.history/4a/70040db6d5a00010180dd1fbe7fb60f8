@@ -1,0 +1,51 @@
+package com.empresa.calzado.entidades;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+
+public class CompraIns implements Serializable {
+    private int nroCompra;
+    private LocalDate fecha;
+    private int idProveedor;
+    private transient double total; // no serializable
+
+    public CompraIns(int nroCompra, LocalDate fecha, int idProveedor, double total) {
+        this.nroCompra = nroCompra;
+        this.fecha = (fecha == null) ? LocalDate.now() : fecha; // fecha por defecto sistema
+        this.idProveedor = idProveedor;
+        this.total = total;
+    }
+
+    // Getters y Setters
+    public int getNroCompra() {
+        return nroCompra;
+    }
+
+    public void setNroCompra(int nroCompra) {
+        this.nroCompra = nroCompra;
+    }
+
+    public LocalDate getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(LocalDate fecha) {
+        this.fecha = (fecha == null) ? LocalDate.now() : fecha;
+    }
+
+    public int getIdProveedor() {
+        return idProveedor;
+    }
+
+    public void setIdProveedor(int idProveedor) {
+        this.idProveedor = idProveedor;
+    }
+
+    public double getTotal() {
+        return total;
+    }
+
+    public void setTotal(double total) {
+        this.total = total;
+    }
+}

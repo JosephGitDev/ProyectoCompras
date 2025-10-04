@@ -1,0 +1,49 @@
+package com.empresa.calzado.entidades;
+
+import java.io.Serializable;
+
+public class Proveedor implements Serializable {
+    private int idProveedor;
+    private String razonSocial;
+    private String direccion;
+
+    public Proveedor(int idProveedor, String razonSocial, String direccion) {
+        if (razonSocial == null || direccion == null) {
+            throw new IllegalArgumentException("Los campos de texto no pueden ser nulos");
+        }
+        this.idProveedor = idProveedor;
+        this.razonSocial = razonSocial;
+        this.direccion = direccion;
+    }
+
+    // Getters y Setters
+    public int getIdProveedor() {
+        return idProveedor;
+    }
+
+    public void setIdProveedor(int idProveedor) {
+        this.idProveedor = idProveedor;
+    }
+
+    public String getRazonSocial() {
+        return razonSocial;
+    }
+
+    public void setRazonSocial(String razonSocial) {
+        if (razonSocial == null) {
+            throw new IllegalArgumentException("La razón social no puede ser nula");
+        }
+        this.razonSocial = razonSocial;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        if (direccion == null) {
+            throw new IllegalArgumentException("La dirección no puede ser nula");
+        }
+        this.direccion = direccion;
+    }
+}

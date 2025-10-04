@@ -1,0 +1,36 @@
+package com.empresa.calzado.main;
+
+import com.empresa.calzado.entidades.*;
+
+public class RegistroCONCHA {
+    public static void main(String[] args) {
+        // Proveedor de ejemplo
+        Proveedor proveedor = new Proveedor(100, "Proveedor A", "Av. Principal 123");
+
+        // Insumos de ejemplo
+        Insumo ins1 = new Insumo(1, "Cuero", 50.0, 100, Frecuencia.SEMANAL);
+        Insumo ins2 = new Insumo(2, "Suela", 30.0, 200, Frecuencia.DIARIO);
+        Insumo ins3 = new Insumo(3, "Pegamento", 20.0, 50, Frecuencia.POR_STOCK);
+
+        // Crear compra
+        CompraIns compra = new CompraIns(1, proveedor.getIdProveedor());
+
+        // Agregar detalles
+        compra.agregarDetalle(new DetalleIns(compra.getNroCompra(), ins1, 5));
+        compra.agregarDetalle(new DetalleIns(compra.getNroCompra(), ins2, 10));
+        compra.agregarDetalle(new DetalleIns(compra.getNroCompra(), ins3, 3));
+
+        // Mostrar datos de la compra
+        System.out.println("=== Registro de Compra ===");
+        System.out.println("Compra Nº: " + compra.getNroCompra());
+        System.out.println("Fecha: " + compra.getFecha());
+        System.out.println("Proveedor: " + proveedor.getRazonSocial());
+        System.out.println("Detalles:");
+        for (DetalleIns d : compra.getDetalles()) {
+            System.out.println("- " + d.getInsumo().getDescripcion() +
+                    " x " + d.getCantidad() +
+                    " = " + (d.getCantidad() * d.getInsumo().getPrecio()));
+        }
+        System.out.println("TOTAL: " + compra.getTotal());
+    }
+}

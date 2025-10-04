@@ -1,0 +1,59 @@
+package com.empresa.calzado.entidades;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CompraIns {
+    private int nroCompra;
+    private LocalDate fecha;
+    private int idProveedor;
+    private transient double total; 
+    private List<DetalleIns> detalles;
+
+    
+    public CompraIns(int nroCompra, LocalDate fecha, int idProveedor, double total) {
+        this.nroCompra = nroCompra;
+        this.fecha = (fecha == null) ? LocalDate.now() : fecha;
+        this.idProveedor = idProveedor;
+        this.total = total;
+        this.detalles = new ArrayList<>();
+    }
+
+    
+    public CompraIns(int nroCompra, int idProveedor) {
+        this(nroCompra, LocalDate.now(), idProveedor, 0.0);
+    }
+
+    // Getters y setters
+    public int getNroCompra() {
+        return nroCompra;
+    }
+
+    public LocalDate getFecha() {
+        return fecha;
+    }
+
+    public int getIdProveedor() {
+        return idProveedor;
+    }
+
+    public double getTotal() {
+        return total;
+    }
+
+    public void setTotal(double total) {
+        this.total = total;
+    }
+
+    public List<DetalleIns> getDetalles() {
+        return detalles;
+    }
+
+    
+    public void agregarDetalle(DetalleIns detalle) {
+        detalles.add(detalle);
+        total += detalle.getCantidad() * detalle.getInsumo().getPrecio();
+    }
+}
+

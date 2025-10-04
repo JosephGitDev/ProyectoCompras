@@ -1,0 +1,40 @@
+package com.empresa.calzado.entidades;
+
+import java.io.Serializable;
+
+public class DetalleIns implements Serializable {
+    private int nroCompra;
+    private int idInsumo;
+    private int cantidad;
+
+    public DetalleIns(int nroCompra, int idInsumo, int cantidad) {
+        this.nroCompra = nroCompra;
+        this.idInsumo = idInsumo;
+        this.cantidad = cantidad;
+    }
+
+    // Getters y Setters
+    public int getNroCompra() {
+        return nroCompra;
+    }
+
+    public void setNroCompra(int nroCompra) {
+        this.nroCompra = nroCompra;
+    }
+
+    public int getIdInsumo() {
+        return idInsumo;
+    }
+
+    public void setIdInsumo(int idInsumo) {
+        this.idInsumo = idInsumo;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+}
